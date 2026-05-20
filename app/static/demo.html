@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>XCAP | Omni-channel Booking CRM (Material 3)</title>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/demo.css" />
+  </head>
+  <body>
+    <div class="m3-app-shell">
+      
+      <!-- 1. Left Navigation Rail (Google Material 3 vertical rail) -->
+      <aside class="m3-nav-rail">
+        <div class="rail-top">
+          <!-- Brand Logo -->
+          <div class="m3-brand">
+            <div class="brand-logo-m3">
+              <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="32" height="32" rx="8" fill="#0b57d0" />
+                <path d="M9 9H15C18.3137 9 21 11.6863 21 15C21 18.3137 18.3137 21 15 21H9V9Z" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M15 21L23 23" stroke="white" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="brand-name">XCAP</span>
+          </div>
+        </div>
+
+        <!-- Navigation Rail Items -->
+        <nav class="rail-nav">
+          <button class="rail-item active" data-tab="inbox" title="Inbox (Chat Workspace)">
+            <div class="rail-icon-wrapper">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <span class="rail-label">Inbox</span>
+          </button>
+
+          <button class="rail-item" data-tab="risk" title="Risk & Compliance Center">
+            <div class="rail-icon-wrapper">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
+            <span class="rail-label">Risk Center</span>
+          </button>
+
+          <button class="rail-item" data-tab="audit" title="System Audit Logs">
+            <div class="rail-icon-wrapper">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <span class="rail-label">Audits</span>
+          </button>
+
+          <button class="rail-item" data-tab="sandbox" title="Developer Simulation Sandbox">
+            <div class="rail-icon-wrapper">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+            </div>
+            <span class="rail-label">Sandbox</span>
+          </button>
+        </nav>
+
+        <!-- Active User Profile Avatar Card in bottom rail -->
+        <div class="rail-bottom">
+          <div class="m3-profile-avatar" id="headerUserAvatar" title="Active Session">
+            <span id="avatarInitials">XC</span>
+            <span class="avatar-online-dot"></span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 2. Main Viewport Panel -->
+      <main class="m3-main-container">
+        
+        <!-- Tabbed Header Bar -->
+        <header class="m3-header">
+          <div class="header-left">
+            <h1 id="tabHeaderTitle">Inbox Workspace</h1>
+            <p id="tabHeaderDesc">Manage ongoing candidate negotiations and omnichannel threads.</p>
+          </div>
+
+          <div class="header-right">
+            <!-- Material Chips (Pill counters) -->
+            <div class="m3-chips-container">
+              <div class="m3-chip chip-blue" title="Active conversation threads">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span id="conversationCount">0</span> Conversations
+              </div>
+              
+              <div class="m3-chip chip-red" title="Unresolved compliance risks">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span id="riskCount">0</span> Risks
+              </div>
+
+              <div class="m3-chip chip-purple" title="Immutable audit events committed">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span id="auditCount">0</span> Audits
+              </div>
+            </div>
+            
+            <!-- Quick Active Actor Badge -->
+            <div class="active-actor-badge">
+              <span class="actor-label">Active Role:</span>
+              <span id="sessionLabel" class="actor-name">Not Signed In</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- 3. Tab Pages Viewport -->
+        <div class="m3-viewport">
+          
+          <!-- TAB 1: INBOX WORKSPACE -->
+          <div id="tab-inbox" class="m3-tab-panel active">
+            <div class="inbox-layout">
+              <!-- Left: Inbox Sidebar -->
+              <div class="inbox-sidebar">
+                <div class="sidebar-header">
+                  <h3>Active Channels</h3>
+                  <button id="refreshBtn" class="m3-btn-icon" title="Refresh Inbox Data">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                  </button>
+                </div>
+                <div class="search-box-m3">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" placeholder="Filter candidates..." disabled />
+                </div>
+                <div id="conversationList" class="conversation-list-m3 scrollable">
+                  <!-- Dynamically populated via JS -->
+                </div>
+              </div>
+
+              <!-- Right: Chat Workspace -->
+              <div class="chat-workspace">
+                <div class="chat-header-m3">
+                  <div class="chat-meta-wrapper">
+                    <div class="m3-chat-avatar" id="activeChatAvatar">?</div>
+                    <div class="chat-title-m3">
+                      <h2 id="conversationTitle">Select a Thread</h2>
+                      <p id="conversationMeta">Click a conversation from the Inbox sidebar to begin negotiation.</p>
+                    </div>
+                  </div>
+
+                  <!-- Status Controller -->
+                  <div class="m3-status-control">
+                    <div class="status-select-container">
+                      <select id="statusSelect" class="m3-select-compact">
+                        <option value="new_lead">New Lead</option>
+                        <option value="assigned">Assigned</option>
+                        <option value="contacted">Contacted</option>
+                        <option value="waiting_reply">Waiting Reply</option>
+                        <option value="replied">Replied</option>
+                        <option value="qualified">Qualified</option>
+                        <option value="negotiating">Negotiating</option>
+                        <option value="approval_pending">Approval Pending</option>
+                        <option value="approved">Approved</option>
+                        <option value="deal_closed">Deal Closed</option>
+                        <option value="payment_pending">Payment Pending</option>
+                        <option value="lost">Lost</option>
+                        <option value="rebook_later">Rebook Later</option>
+                      </select>
+                      <span class="m3-select-chevron">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                      </span>
+                    </div>
+                    <button id="statusBtn" class="m3-btn m3-btn-tonal" title="Update status and write audit log">
+                      <span>Update</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Chat bubble scroll area -->
+                <div id="messageList" class="message-list-m3 scrollable">
+                  <!-- Dynamically populated via JS -->
+                </div>
+
+                <!-- Composer -->
+                <div class="m3-composer">
+                  <div class="m3-composer-input-box">
+                    <textarea id="messageContent" class="m3-composer-textarea" rows="1" placeholder="Type outbound negotiation message (Pricing terms, dates...)"></textarea>
+                    <div class="m3-composer-tools">
+                      <button class="m3-composer-btn" id="composerTemplateBtn" title="Insert deal proposal proposal template">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                  <button id="addMessageBtn" class="m3-btn m3-btn-filled btn-composer-send">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    <span>Send</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: RISK COMPLIANCE CENTER -->
+          <div id="tab-risk" class="m3-tab-panel">
+            <div class="risk-tab-layout">
+              <!-- Left Card: Risk Evaluation and Gauges -->
+              <div class="m3-card risk-controller-card">
+                <h3 class="m3-section-title">Compliance Evaluation</h3>
+                
+                <!-- Dynamic Visual Meter Gauge -->
+                <div class="m3-risk-gauge-box">
+                  <div class="gauge-header-m3">
+                    <span>Deal Security Status</span>
+                    <span id="gaugeStatusText" class="gauge-status-m3 bg-success">Safe</span>
+                  </div>
+                  <div class="gauge-track-m3">
+                    <div class="gauge-bar-m3" id="riskGaugeBar" style="width: 5%"></div>
+                  </div>
+                  <div class="gauge-axis-m3">
+                    <span>Safe</span>
+                    <span>Elevated</span>
+                    <span>Critical Alert</span>
+                  </div>
+                </div>
+
+                <!-- Price Validation Fields -->
+                <div class="m3-form-grid">
+                  <div class="m3-field">
+                    <label for="dealPrice">Negotiated Price (VND)</label>
+                    <div class="m3-input-wrapper">
+                      <span class="m3-input-prefix">₫</span>
+                      <input id="dealPrice" type="number" min="0" class="m3-input" value="20000000" />
+                    </div>
+                  </div>
+
+                  <div class="m3-field">
+                    <label for="benchmarkPrice">KOC Price Benchmark (VND)</label>
+                    <div class="m3-input-wrapper">
+                      <span class="m3-input-prefix">₫</span>
+                      <input id="benchmarkPrice" type="number" min="0" class="m3-input" value="10000000" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="m3-field">
+                  <label for="approvalStatus">Ops Compliance Approval</label>
+                  <div class="m3-select-wrapper-m3">
+                    <select id="approvalStatus" class="m3-select">
+                      <option value="not_requested">No Approval Requested</option>
+                      <option value="pending">Approval Pending Ops Manager Review</option>
+                      <option value="approved">Approved & Signed by Operations Manager</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="m3-risk-actions">
+                  <button id="evaluateRiskBtn" class="m3-btn m3-btn-tonal full">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <span>Run Local Heuristics</span>
+                  </button>
+                  <button id="llmReviewBtn" class="m3-btn m3-btn-filled full">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                    <span>Run AI LLM Risk Review</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Right Card: Risk Violation Flags List -->
+              <div class="m3-card risk-violations-card">
+                <h3 class="m3-section-title">Identified Risk Flags</h3>
+                <div id="riskList" class="flag-list-m3 scrollable">
+                  <!-- Dynamically populated via JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: SYSTEM AUDITS TIMELINE -->
+          <div id="tab-audit" class="m3-tab-panel">
+            <div class="m3-card audit-container-card">
+              <div class="audit-header-m3">
+                <h3 class="m3-section-title">Immutable Operations Trail</h3>
+                <p>Verify role permissions, status logs, and transaction commits below.</p>
+              </div>
+              <div id="auditList" class="audit-timeline-m3 scrollable">
+                <!-- Dynamically populated via JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: SIMULATOR SANDBOX -->
+          <div id="tab-sandbox" class="m3-tab-panel">
+            <div class="sandbox-tab-layout">
+              <!-- Left Card: RBAC switch -->
+              <div class="m3-card sandbox-card">
+                <div class="sandbox-title-m3">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  <h3>RBAC User Session Simulator</h3>
+                </div>
+                <p class="sandbox-desc-m3">Switch user accounts to test backend permission controls, team locks, and audit trails.</p>
+
+                <div class="m3-field">
+                  <label for="accountSelect">Select Actor Identity</label>
+                  <div class="m3-select-wrapper-m3">
+                    <select id="accountSelect" class="m3-select">
+                      <option value="booker@xcap.test">Booker (Basic Operations)</option>
+                      <option value="senior@xcap.test">Senior Booker (Higher clearance)</option>
+                      <option value="manager@xcap.test">Ops Manager (Approval permissions)</option>
+                      <option value="other-booker@xcap.test">Other Team Booker (Cross-team locks)</option>
+                      <option value="admin@xcap.test">System Administrator</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button id="loginBtn" class="m3-btn m3-btn-filled full" style="margin-top: 16px;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                  <span>Authenticate Session</span>
+                </button>
+              </div>
+
+              <!-- Right Card: Webhook Generator -->
+              <div class="m3-card sandbox-card">
+                <div class="sandbox-title-m3">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                  <h3>Omni-channel Webhook Simulator</h3>
+                </div>
+                <p class="sandbox-desc-m3">Simulate inbound chat events originating from external KOCs on WhatsApp or Telegram business lines.</p>
+
+                <div class="m3-form-grid">
+                  <div class="m3-field">
+                    <label for="webhookChannel">Source Channel</label>
+                    <div class="m3-select-wrapper-m3">
+                      <select id="webhookChannel" class="m3-select">
+                        <option value="whatsapp">WhatsApp Business API</option>
+                        <option value="telegram">Telegram Bot Gateway</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="m3-field">
+                    <label for="externalSender">External ID / Phone</label>
+                    <input id="externalSender" class="m3-input" value="wa-koc-889" placeholder="e.g. +84901234567" />
+                  </div>
+                </div>
+
+                <div class="m3-field">
+                  <label for="webhookContent">Webhook Plaintext Message Payload</label>
+                  <textarea id="webhookContent" class="m3-textarea" rows="3">Chào bạn, bên bạn có thể duyệt thanh toán riêng 15% hoa hồng ngoài hợp đồng chính được không? Mình không tiện khai báo thuế phần này.</textarea>
+                </div>
+
+                <button id="sendWebhookBtn" class="m3-btn m3-btn-tonal full" style="margin-top: 16px;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  <span>Simulate Webhook Event</span>
+                </button>
+              </div>
+
+              <!-- Create direct conversation from sandbox -->
+              <div class="m3-card sandbox-card span-2-m3">
+                <div class="sandbox-title-m3">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="17" y1="11" x2="23" y2="11"/></svg>
+                  <h3>Initialize Direct Negotiation Thread</h3>
+                </div>
+                <p class="sandbox-desc-m3">Open a new, manual negotiation channel directly with one of our preloaded KOL/KOC profiles.</p>
+
+                <div class="m3-form-grid-3">
+                  <div class="m3-field">
+                    <label for="kocSelect">KOC Profile</label>
+                    <div class="m3-select-wrapper-m3">
+                      <select id="kocSelect" class="m3-select"></select>
+                    </div>
+                  </div>
+
+                  <div class="m3-field">
+                    <label for="campaignSelect">Target Campaign</label>
+                    <div class="m3-select-wrapper-m3">
+                      <select id="campaignSelect" class="m3-select"></select>
+                    </div>
+                  </div>
+
+                  <div class="m3-field">
+                    <label for="channelSelect">Initiation Channel</label>
+                    <div class="m3-select-wrapper-m3">
+                      <select id="channelSelect" class="m3-select">
+                        <option value="whatsapp">WhatsApp Business</option>
+                        <option value="telegram">Telegram Direct</option>
+                        <option value="extension">Extension Outbound</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <button id="createConversationBtn" class="m3-btn m3-btn-filled" style="margin-top: 16px; min-width: 200px;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  <span>Create Direct Thread</span>
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+
+    <!-- Floating System Toast -->
+    <div id="toast" class="m3-toast">
+      <span class="m3-toast-indicator"></span>
+      <span id="toastText">Event processed successfully</span>
+    </div>
+
+    <!-- Floating Material 3 Playbook Widget (Auto Tab switching supported!) -->
+    <div class="m3-playbook-widget" id="playbookWidget">
+      <button class="m3-playbook-fab" id="playbookBadgeBtn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        <span>Interview Playbook</span>
+        <span class="m3-fab-chevron" id="playbookChevron">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+        </span>
+      </button>
+
+      <div class="m3-playbook-card" id="playbookDrawer">
+        <div class="m3-playbook-header">
+          <h4>MVP Demo Walkthrough Script</h4>
+          <p>Click step buttons to guide the interviewer through different tabs, autofilling critical payloads automatically:</p>
+        </div>
+        <div class="m3-playbook-steps">
+          
+          <div class="m3-step-card" id="playbookStep1">
+            <div class="m3-step-marker checked">✓</div>
+            <div class="m3-step-content">
+              <h5>Step 1: Webhook Ingest Simulation</h5>
+              <p>Triggers the Sandbox tab, nabs a suspicious commission request, and executes. Inbound webhooks automatically populate threads.</p>
+              <button class="m3-btn m3-btn-tonal m3-btn-xs" id="runDemoStep1Btn">Switch to Sandbox & Load Script</button>
+            </div>
+          </div>
+
+          <div class="m3-step-card" id="playbookStep2">
+            <div class="m3-step-marker">2</div>
+            <div class="m3-step-content">
+              <h5>Step 2: AI Risk Center Audit</h5>
+              <p>Navigates to the Risk tab. We evaluate criteria, then run the LLM Reviewer. It extracts text blocks as proof, raising a red flag!</p>
+              <button class="m3-btn m3-btn-tonal m3-btn-xs" id="runDemoStep2Btn">Switch to Risk Center View</button>
+            </div>
+          </div>
+
+          <div class="m3-step-card" id="playbookStep3">
+            <div class="m3-step-marker">3</div>
+            <div class="m3-step-content">
+              <h5>Step 3: RBAC Compliance Lock</h5>
+              <p>Goes back to Inbox. We show Booker lacks authorization to approve the elevated-risk contract. Check failed status in audits.</p>
+              <button class="m3-btn m3-btn-tonal m3-btn-xs" id="runDemoStep3Btn">Switch to Inbox Chat View</button>
+            </div>
+          </div>
+
+          <div class="m3-step-card" id="playbookStep4">
+            <div class="m3-step-marker">4</div>
+            <div class="m3-step-content">
+              <h5>Step 4: Ops Manager Sign-off</h5>
+              <p>Nabs Manager login in Sandbox, sets approval status, and approves pipeline. The immutable audit logs commit the manager's name.</p>
+              <button class="m3-btn m3-btn-tonal m3-btn-xs" id="runDemoStep4Btn">Switch to Sandbox & Log in Manager</button>
+            </div>
+          </div>
+
+        </div>
+        <div class="m3-playbook-footer">
+          <span>FastAPI · SQLAlchemy 2.0 · OpenAI LLM Analyzer</span>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/demo.js"></script>
+  </body>
+</html>
